@@ -1,0 +1,706 @@
+{
+  "$defs": {
+    "Box": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "title": "W",
+          "type": "integer"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "title": "H",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "Box",
+      "type": "object"
+    },
+    "BrollOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "broll",
+          "title": "Op",
+          "type": "string"
+        },
+        "in": {
+          "title": "In",
+          "type": "string"
+        },
+        "out": {
+          "title": "Out",
+          "type": "string"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "in",
+        "out",
+        "query"
+      ],
+      "title": "BrollOp",
+      "type": "object"
+    },
+    "CalloutOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "callout",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "shape": {
+          "title": "Shape",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "shape",
+        "target"
+      ],
+      "title": "CalloutOp",
+      "type": "object"
+    },
+    "CaptionOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "caption",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "style": {
+          "default": "static",
+          "title": "Style",
+          "type": "string"
+        },
+        "t": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "words": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Word"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Words"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "text"
+      ],
+      "title": "CaptionOp",
+      "type": "object"
+    },
+    "ChapterOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "chapter",
+          "title": "Op",
+          "type": "string"
+        },
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "t",
+        "title"
+      ],
+      "title": "ChapterOp",
+      "type": "object"
+    },
+    "ColorOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "color",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "lut": {
+          "title": "Lut",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "lut"
+      ],
+      "title": "ColorOp",
+      "type": "object"
+    },
+    "CropOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "crop",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "box": {
+          "$ref": "#/$defs/Box"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "box"
+      ],
+      "title": "CropOp",
+      "type": "object"
+    },
+    "CutOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "cut",
+          "title": "Op",
+          "type": "string"
+        },
+        "source_in": {
+          "title": "Source In",
+          "type": "string"
+        },
+        "source_out": {
+          "title": "Source Out",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "source_in",
+        "source_out"
+      ],
+      "title": "CutOp",
+      "type": "object"
+    },
+    "MusicDuckOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "music_duck",
+          "title": "Op",
+          "type": "string"
+        },
+        "track": {
+          "title": "Track",
+          "type": "string"
+        },
+        "below": {
+          "title": "Below",
+          "type": "string"
+        },
+        "ratio_db": {
+          "title": "Ratio Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "track",
+        "below",
+        "ratio_db"
+      ],
+      "title": "MusicDuckOp",
+      "type": "object"
+    },
+    "NormalizeAudioOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "normalize_audio",
+          "title": "Op",
+          "type": "string"
+        },
+        "target_lufs": {
+          "default": -16.0,
+          "title": "Target Lufs",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "NormalizeAudioOp",
+      "type": "object"
+    },
+    "OverlayOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "overlay",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "layer": {
+          "title": "Layer",
+          "type": "string"
+        },
+        "position": {
+          "default": "tr",
+          "title": "Position",
+          "type": "string"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Opacity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "layer"
+      ],
+      "title": "OverlayOp",
+      "type": "object"
+    },
+    "PanOp": {
+      "additionalProperties": false,
+      "description": "Ken Burns pan/zoom inside a frame.",
+      "properties": {
+        "op": {
+          "const": "pan",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "from_scale": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "From Scale",
+          "type": "number"
+        },
+        "to_scale": {
+          "default": 1.2,
+          "exclusiveMinimum": 0,
+          "title": "To Scale",
+          "type": "number"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "title": "Duration",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "duration"
+      ],
+      "title": "PanOp",
+      "type": "object"
+    },
+    "RemoveSegmentsOp": {
+      "additionalProperties": false,
+      "description": "Drop the listed spans (e.g. silences/dead air) and re-time the remainder.",
+      "properties": {
+        "op": {
+          "const": "remove_segments",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "title": "Segments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id"
+      ],
+      "title": "RemoveSegmentsOp",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "SpeedOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "speed",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "rate": {
+          "exclusiveMinimum": 0,
+          "title": "Rate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "rate"
+      ],
+      "title": "SpeedOp",
+      "type": "object"
+    },
+    "TransitionOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "transition",
+          "title": "Op",
+          "type": "string"
+        },
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "default": "xfade",
+          "title": "Type",
+          "type": "string"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "title": "Duration",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "from",
+        "to",
+        "duration"
+      ],
+      "title": "TransitionOp",
+      "type": "object"
+    },
+    "TrimOp": {
+      "additionalProperties": false,
+      "description": "Keep the [in, out] window (seconds) of the clip's timeline.",
+      "properties": {
+        "op": {
+          "const": "trim",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "in": {
+          "minimum": 0,
+          "title": "In",
+          "type": "number"
+        },
+        "out": {
+          "exclusiveMinimum": 0,
+          "title": "Out",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "in",
+        "out"
+      ],
+      "title": "TrimOp",
+      "type": "object"
+    },
+    "Word": {
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "w": {
+          "title": "W",
+          "type": "string"
+        }
+      },
+      "required": [
+        "t",
+        "w"
+      ],
+      "title": "Word",
+      "type": "object"
+    },
+    "ZoomOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "zoom",
+          "title": "Op",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "scale": {
+          "exclusiveMinimum": 0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "anchor": {
+          "default": "center",
+          "title": "Anchor",
+          "type": "string"
+        },
+        "t": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "title": "Duration",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "clip_id",
+        "scale",
+        "duration"
+      ],
+      "title": "ZoomOp",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A single, declarative, content-addressable edit step.",
+  "properties": {
+    "version": {
+      "default": "1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "intent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Intent"
+    },
+    "project_hash": {
+      "title": "Project Hash",
+      "type": "string"
+    },
+    "sensitivity": {
+      "default": "internal",
+      "title": "Sensitivity",
+      "type": "string"
+    },
+    "ops": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "broll": "#/$defs/BrollOp",
+            "callout": "#/$defs/CalloutOp",
+            "caption": "#/$defs/CaptionOp",
+            "chapter": "#/$defs/ChapterOp",
+            "color": "#/$defs/ColorOp",
+            "crop": "#/$defs/CropOp",
+            "cut": "#/$defs/CutOp",
+            "music_duck": "#/$defs/MusicDuckOp",
+            "normalize_audio": "#/$defs/NormalizeAudioOp",
+            "overlay": "#/$defs/OverlayOp",
+            "pan": "#/$defs/PanOp",
+            "remove_segments": "#/$defs/RemoveSegmentsOp",
+            "speed": "#/$defs/SpeedOp",
+            "transition": "#/$defs/TransitionOp",
+            "trim": "#/$defs/TrimOp",
+            "zoom": "#/$defs/ZoomOp"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/CutOp"
+          },
+          {
+            "$ref": "#/$defs/TrimOp"
+          },
+          {
+            "$ref": "#/$defs/SpeedOp"
+          },
+          {
+            "$ref": "#/$defs/RemoveSegmentsOp"
+          },
+          {
+            "$ref": "#/$defs/CropOp"
+          },
+          {
+            "$ref": "#/$defs/ZoomOp"
+          },
+          {
+            "$ref": "#/$defs/PanOp"
+          },
+          {
+            "$ref": "#/$defs/CaptionOp"
+          },
+          {
+            "$ref": "#/$defs/CalloutOp"
+          },
+          {
+            "$ref": "#/$defs/OverlayOp"
+          },
+          {
+            "$ref": "#/$defs/ColorOp"
+          },
+          {
+            "$ref": "#/$defs/TransitionOp"
+          },
+          {
+            "$ref": "#/$defs/BrollOp"
+          },
+          {
+            "$ref": "#/$defs/MusicDuckOp"
+          },
+          {
+            "$ref": "#/$defs/NormalizeAudioOp"
+          },
+          {
+            "$ref": "#/$defs/ChapterOp"
+          }
+        ]
+      },
+      "title": "Ops",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_hash"
+  ],
+  "title": "ChangeRequest",
+  "type": "object"
+}

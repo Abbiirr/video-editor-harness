@@ -1,0 +1,388 @@
+{
+  "$defs": {
+    "AudioStream": {
+      "additionalProperties": false,
+      "properties": {
+        "stream": {
+          "title": "Stream",
+          "type": "integer"
+        },
+        "codec": {
+          "title": "Codec",
+          "type": "string"
+        },
+        "sr": {
+          "title": "Sr",
+          "type": "integer"
+        },
+        "ch": {
+          "title": "Ch",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stream",
+        "codec",
+        "sr",
+        "ch"
+      ],
+      "title": "AudioStream",
+      "type": "object"
+    },
+    "Clip": {
+      "additionalProperties": false,
+      "description": "An addressable source clip. For the MVP one input file == one clip.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "start",
+        "end"
+      ],
+      "title": "Clip",
+      "type": "object"
+    },
+    "Keyframe": {
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "thumb_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thumb Hash"
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "title": "Keyframe",
+      "type": "object"
+    },
+    "MusicSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "type": {
+          "default": "score",
+          "title": "Type",
+          "type": "string"
+        },
+        "bpm_est": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bpm Est"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "MusicSpan",
+      "type": "object"
+    },
+    "OnScreenText": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "duration": {
+          "minimum": 0,
+          "title": "Duration",
+          "type": "number"
+        }
+      },
+      "required": [
+        "text",
+        "t",
+        "duration"
+      ],
+      "title": "OnScreenText",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "method": {
+          "default": "ffmpeg.scene",
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Silence": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Silence",
+      "type": "object"
+    },
+    "Tracks": {
+      "additionalProperties": false,
+      "properties": {
+        "video": {
+          "items": {
+            "$ref": "#/$defs/VideoStream"
+          },
+          "title": "Video",
+          "type": "array"
+        },
+        "audio": {
+          "items": {
+            "$ref": "#/$defs/AudioStream"
+          },
+          "title": "Audio",
+          "type": "array"
+        }
+      },
+      "title": "Tracks",
+      "type": "object"
+    },
+    "TranscriptSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "speaker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "lang": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lang"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "TranscriptSegment",
+      "type": "object"
+    },
+    "VideoStream": {
+      "additionalProperties": false,
+      "properties": {
+        "stream": {
+          "title": "Stream",
+          "type": "integer"
+        },
+        "codec": {
+          "title": "Codec",
+          "type": "string"
+        },
+        "w": {
+          "title": "W",
+          "type": "integer"
+        },
+        "h": {
+          "title": "H",
+          "type": "integer"
+        },
+        "fps": {
+          "title": "Fps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stream",
+        "codec",
+        "w",
+        "h",
+        "fps"
+      ],
+      "title": "VideoStream",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_hash": {
+      "title": "Project Hash",
+      "type": "string"
+    },
+    "duration_s": {
+      "minimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "sensitivity": {
+      "default": "internal",
+      "title": "Sensitivity",
+      "type": "string"
+    },
+    "tracks": {
+      "$ref": "#/$defs/Tracks"
+    },
+    "clips": {
+      "items": {
+        "$ref": "#/$defs/Clip"
+      },
+      "title": "Clips",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "title": "Scenes",
+      "type": "array"
+    },
+    "silences": {
+      "items": {
+        "$ref": "#/$defs/Silence"
+      },
+      "title": "Silences",
+      "type": "array"
+    },
+    "transcript": {
+      "items": {
+        "$ref": "#/$defs/TranscriptSegment"
+      },
+      "title": "Transcript",
+      "type": "array"
+    },
+    "on_screen_text": {
+      "items": {
+        "$ref": "#/$defs/OnScreenText"
+      },
+      "title": "On Screen Text",
+      "type": "array"
+    },
+    "music": {
+      "items": {
+        "$ref": "#/$defs/MusicSpan"
+      },
+      "title": "Music",
+      "type": "array"
+    },
+    "keyframes": {
+      "items": {
+        "$ref": "#/$defs/Keyframe"
+      },
+      "title": "Keyframes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_hash",
+    "duration_s"
+  ],
+  "title": "EvidenceManifest",
+  "type": "object"
+}
